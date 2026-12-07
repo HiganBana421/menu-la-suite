@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace restaurateur — Menu multilingue</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#F1F1F0;--card:#fff;--ink:#111210;--mut:#666564;--line:#DFDFDD;--acc:#8C6D1F;--ok:#1E7A4C;--err:#B3261E;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Didot","Bodoni 72","Playfair Display",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 60px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 0}
+.top img{height:38px;width:auto}
+.top h1{font-size:15px;font-weight:600;margin:0;flex:1;min-width:180px}
+.top h1 small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:12px 14px;font-weight:600;font-size:14.5px;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+.card>h2{font-family:var(--serif);font-weight:400;font-size:26px;margin:0 0 2px}
+.card>p.sub{margin:0 0 14px;color:var(--mut);font-size:14px}
+.sec h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:20px 0 4px}
+.row{padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:0}
+.fields{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fields input{height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff;min-width:0}
+.fields .nm{flex:1 1 260px;font-size:15.5px}
+.pr{display:flex;align-items:center;gap:6px;color:var(--mut)}
+.pr input{width:84px;text-align:right}
+.icon{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;color:var(--mut)}
+.icon:hover{color:var(--err);border-color:var(--err)}
+.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#EEEEEC;font-size:15px;border:1px solid transparent;transition:all .25s}
+.chip.wait{opacity:.35;filter:grayscale(1)}
+.chip.ok{background:#E7F4EC;border-color:#BFE0CD}
+.chip.err{background:#FBE9E7;border-color:#F0B8B2}
+.st{font-size:13px;color:var(--mut)}
+.st.ok{color:var(--ok);font-weight:600}
+.st.err{color:var(--err);font-weight:600}
+details.more{margin-top:8px}
+details.more summary{cursor:pointer;font-size:13px;color:var(--mut);width:fit-content}
+details.more ul{list-style:none;margin:10px 0 2px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 18px}
+details.more li{font-size:14px;display:flex;gap:8px;align-items:baseline}
+details.more li span{flex:none;color:var(--mut);font-size:12.5px;min-width:92px}
+.add{margin-top:10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.f{display:block;margin-bottom:16px;font-size:13px;font-weight:600;color:var(--mut)}
+.f input[type=text]{display:block;width:100%;height:44px;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:15.5px;font-weight:400;color:var(--ink)}
+.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.col{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.col input[type=color]{display:block;width:100%;height:46px;margin:8px 0 6px;border:0;padding:0;background:none;border-radius:8px;cursor:pointer}
+.col input[type=text]{width:100%;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 8px;font-family:ui-monospace,Menlo,monospace;font-size:13px;text-transform:uppercase}
+.presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px;font-size:13px;color:var(--mut)}
+.preset{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 8px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600}
+.preset i{display:flex}.preset i b{width:14px;height:14px;border-radius:50%;margin-left:-4px;border:1.5px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.file{border:1px dashed #C8C8C5;border-radius:12px;padding:12px;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer}
+.file input{display:block;margin-top:8px;font-size:12.5px;max-width:100%}
+.phone{position:sticky;top:16px;border:10px solid #17130E;border-radius:38px;overflow:hidden;height:640px;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.18)}
+.phone iframe{width:100%;height:100%;border:0;display:block}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.lg{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.lg .fl{font-size:22px}.lg div{flex:1;font-size:14.5px;font-weight:600;line-height:1.2}.lg div small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+.lg input{width:20px;height:20px;accent-color:var(--ok)}
+.login{min-height:100dvh;display:grid;place-items:center;padding:20px}
+.login form{width:100%;max-width:380px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;text-align:center}
+.login h1{font-family:var(--serif);font-weight:400;font-size:28px;margin:0 0 6px}
+.login p{color:var(--mut);font-size:14px;margin:0 0 18px}
+.login input{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;text-align:center;font-size:22px;letter-spacing:.3em;margin-bottom:12px}
+.login .btn{width:100%;min-height:48px}
+.login .er{color:var(--err);font-size:13.5px;min-height:20px;margin:10px 0 0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw;z-index:9}
+#toast.on{opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+const SB_URL = 'https://lankibyvnoyklniqayar.supabase.co';
+const SB_KEY = 'sb_publishable_AeM8uTzlhuEQwNh9citF3w_iO2ABhHQ';
+const SLUG = new URLSearchParams(location.search).get('r') || 'la-suite';
+const KEY = 'menu-admin-' + SLUG;
+const PUBLIC_URL = 'index.html' + (SLUG === 'la-suite' ? '' : '?r=' + encodeURIComponent(SLUG));
+
+const PRESETS = [
+  { n:'La Suite',    c:['#0A0B09','#706F6F','#C9A45C'] },
+  { n:'Bistrot',     c:['#F7F1E5','#8C7B6B','#A3272B'] },
+  { n:'Bord de mer', c:['#0E2A3B','#5F8196','#E8B872'] },
+  { n:'Végétal',     c:['#F4F6F0','#7D8B74','#2F5D3A'] }
+];
+
+const $root = document.getElementById('root');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byPos = (a, b) => (a.position ?? 0) - (b.position ?? 0);
+const A = { code: sessionStorage.getItem(KEY) || '', resto:null, all:[], tab:'menus', draft:null };
+
+function toast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 3200); }
+
+async function get(path){
+  const r = await fetch(`${SB_URL}/rest/v1/${path}`, { headers:{ apikey: SB_KEY } });
+  if(!r.ok) throw new Error('Lecture impossible (' + r.status + ')');
+  return r.json();
+}
+async function rpc(fn, args){
+  const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {
+    method:'POST', headers:{ apikey: SB_KEY, 'Content-Type':'application/json' },
+    body: JSON.stringify({ p_slug: SLUG, p_code: A.code, ...args })
+  });
+  const j = await r.json().catch(() => null);
+  if(!r.ok) throw new Error(j?.message || 'Erreur ' + r.status);
+  return j;
+}
+
+async function load(){
+  const sel = 'id,slug,name,color_primary,color_secondary,color_accent,logo_url,logo_alt_url,photo_url,languages,'
+            + 'menus(id,kind,position,sections(id,name_fr,i18n,position,items(id,name_fr,i18n,price,position)))';
+  const [r, l] = await Promise.all([ get(`restaurants?slug=eq.${encodeURIComponent(SLUG)}&select=${sel}`), get('languages?select=*&order=position') ]);
+  if(!r.length) throw new Error('Restaurant introuvable');
+  A.resto = r[0]; A.all = l;
+}
+const targets = () => A.all.filter(l => l.code !== 'fr' && A.resto.languages.includes(l.code));
+const findItem = id => { for(const m of A.resto.menus) for(const s of m.sections) for(const it of s.items) if(it.id === id) return it; };
+
+// ---------- Connexion ----------
+function viewLogin(msg = ''){
+  $root.innerHTML = `<div class="login"><form id="lf">
+    <h1>Espace restaurateur</h1>
+    <p>Saisissez votre code d'accès pour modifier votre menu.</p>
+    <input id="code" type="password" inputmode="numeric" autocomplete="off" aria-label="Code d'accès" required>
+    <button class="btn primary">Entrer</button>
+    <p class="er" role="alert">${esc(msg)}</p>
+  </form></div>`;
+  const f = document.getElementById('lf'); document.getElementById('code').focus();
+  f.onsubmit = async e => {
+    e.preventDefault();
+    A.code = document.getElementById('code').value.trim();
+    const b = f.querySelector('button'); b.disabled = true;
+    try{
+      const r = await rpc('admin_check', {});
+      if(!r.ok){ A.code = ''; return viewLogin(r.error || 'Code incorrect'); }
+      sessionStorage.setItem(KEY, A.code); await boot();
+    }catch(err){ viewLogin(err.message); }
+  };
+}
+
+// ---------- Coquille ----------
+function shell(){
+  const r = A.resto;
+  $root.innerHTML = `<div class="wrap">
+    <header class="top">
+      ${r.logo_alt_url || r.logo_url ? `<img src="${esc(r.logo_alt_url || r.logo_url)}" alt="">` : ''}
+      <h1>${esc(r.name)}<small>Espace restaurateur · menu multilingue</small></h1>
+      <a class="btn" href="${PUBLIC_URL}" target="_blank" rel="noopener">Voir le menu client ↗</a>
+      <button class="btn" id="out">Déconnexion</button>
+    </header>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-t="menus">Mes menus</button>
+      <button role="tab" data-t="brand">Personnalisation</button>
+      <button role="tab" data-t="langs">Langues</button>
+    </nav>
+    <div id="pane"></div>
+  </div>`;
+  document.getElementById('out').onclick = () => { sessionStorage.removeItem(KEY); A.code = ''; viewLogin(); };
+  $root.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { A.tab = b.dataset.t; paint(); });
+  paint();
+}
+function paint(){
+  $root.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === A.tab));
+  ({ menus: paneMenus, brand: paneBrand, langs: paneLangs })[A.tab]();
+}
+
+// ---------- Onglet Menus ----------
+const chipsHTML = it => targets().map(l => `<span class="chip ${it.i18n?.[l.code] ? 'ok' : 'wait'}" data-l="${l.code}" title="${esc(l.name_fr)}${it.i18n?.[l.code] ? ' : ' + esc(it.i18n[l.code]) : ''}">${l.flag}</span>`).join('');
+const listHTML = it => targets().map(l => `<li><span>${l.flag} ${esc(l.name_fr)}</span><b dir="${l.rtl ? 'rtl' : 'ltr'}" lang="${l.code}">${esc(it.i18n?.[l.code] || '—')}</b></li>`).join('');
+
+function rowHTML(it, withPrice, sectionId){
+  return `<div class="row" data-id="${it.id || ''}" data-sec="${sectionId}">
+    <div class="fields">
+      <input class="nm" value="${esc(it.name_fr || '')}" placeholder="Nom du plat en français" aria-label="Nom du plat en français">
+      ${withPrice ? `<label class="pr"><input class="pc" inputmode="decimal" value="${it.price ?? ''}" placeholder="Prix" aria-label="Prix en euros"><span>€</span></label>` : ''}
+      <button class="btn primary save" ${it.id ? 'disabled' : ''}>${it.id ? 'Enregistrer' : 'Ajouter et traduire'}</button>
+      <button class="icon del" aria-label="Supprimer ce plat" title="Supprimer">×</button>
+    </div>
+    <div class="meta"><div class="chips">${it.id ? chipsHTML(it) : ''}</div><span class="st"></span></div>
+    <details class="more" ${it.id ? '' : 'hidden'}><summary>Voir les traductions</summary><ul>${it.id ? listHTML(it) : ''}</ul></details>
+  </div>`;
+}
+
+function paneMenus(){
+  const menus = [...A.resto.menus].sort(byPos);
+  document.getElementById('pane').innerHTML = menus.map(m => {
+    const jour = m.kind === 'jour';
+    return `<section class="card">
+      <h2>${jour ? 'Menu du jour (midi)' : 'La carte'}</h2>
+      <p class="sub">${jour ? 'La formule express du midi. ' : ''}Modifiez le texte en français : la traduction dans les ${targets().length} autres langues est automatique.</p>
+      ${[...m.sections].sort(byPos).map(s => `<div class="sec">
+        <h3>${esc(s.name_fr)}</h3>
+        <div class="rows">${[...s.items].sort(byPos).map(it => rowHTML(it, !jour, s.id)).join('')}</div>
+        <button class="btn add" data-sec="${s.id}" data-price="${jour ? '' : '1'}">+ Ajouter un plat</button>
+      </div>`).join('')}
+    </section>`;
+  }).join('');
+}
+
+document.addEventListener('input', e => {
+  const row = e.target.closest?.('.row'); if(!row || !row.dataset.id) return;
+  const it = findItem(row.dataset.id); if(!it) return;
+  const pc = row.querySelector('.pc');
+  const dirty = row.querySelector('.nm').value.trim() !== it.name_fr || (pc && parsePrice(pc.value) !== (it.price == null ? null : +it.price));
+  row.querySelector('.save').disabled = !dirty;
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Enter' && e.target.closest?.('.row')){ e.preventDefault(); const b = e.target.closest('.row').querySelector('.save'); if(!b.disabled) b.click(); }
+});
+document.addEventListener('click', async e => {
+  const add = e.target.closest?.('.add');
+  if(add){
+    const rows = add.previousElementSibling;
+    rows.insertAdjacentHTML('beforeend', rowHTML({}, !!add.dataset.price, add.dataset.sec));
+    rows.lastElementChild.querySelector('.nm').focus(); return;
+  }
+  const row = e.target.closest?.('.row'); if(!row) return;
+  if(e.target.closest('.save')) return saveRow(row);
+  if(e.target.closest('.del')) return delRow(row);
+});
+
+function parsePrice(v){ v = String(v ?? '').replace(',', '.').replace(/[^\d.]/g, ''); if(v === '') return null; const n = Number(v); return Number.isFinite(n) ? n : null; }
+function setSt(row, txt, cls = ''){ const s = row.querySelector('.st'); s.textContent = txt; s.className = 'st ' + cls; }
+
+async function saveRow(row){
+  const btn = row.querySelector('.save'), name = row.querySelector('.nm').value.trim(), pc = row.querySelector('.pc');
+  if(!name){ toast('Le nom du plat est obligatoire'); return; }
+  btn.disabled = true; setSt(row, 'Enregistrement…');
+  try{
+    let it, changed = true;
+    if(!row.dataset.id){
+      const r = await rpc('admin_add_item', { p_section_id: row.dataset.sec, p_name_fr: name, p_price: pc ? parsePrice(pc.value) : null });
+      if(!r.ok) throw new Error(r.error);
+      it = r.item;
+      for(const m of A.resto.menus) for(const s of m.sections) if(s.id === row.dataset.sec) s.items.push(it);
+      row.dataset.id = it.id; btn.textContent = 'Enregistrer'; row.querySelector('.more').hidden = false;
+    }else{
+      it = findItem(row.dataset.id); changed = name !== it.name_fr;
+      const r = await rpc('admin_save_item', { p_id: it.id, p_name_fr: name, p_price: pc ? parsePrice(pc.value) : it.price });
+      if(!r.ok) throw new Error(r.error);
+      Object.assign(it, r.item);
+    }
+    if(changed) await translateItem(it, row); else setSt(row, '✓ Enregistré', 'ok');
+  }catch(err){ setSt(row, err.message || 'Erreur', 'err'); btn.disabled = false; }
+}
+
+async function translateItem(it, row, only){
+  const list = only || targets();
+  if(!only) it.i18n = {};
+  const refresh = () => { if(row){ row.querySelector('.chips').innerHTML = chipsHTML(it); row.querySelector('.more ul').innerHTML = listHTML(it); } };
+  refresh();
+  let n = 0, ko = 0;
+  if(row) setSt(row, `Traduction en cours… 0/${list.length}`);
+  await Promise.all(list.map(async l => {
+    let done = false;
+    for(let k = 0; k < 3 && !done; k++){
+      try{ const r = await rpc('admin_translate_item', { p_id: it.id, p_lang: l.code }); if(r.ok){ it.i18n[l.code] = r.text; done = true; } }catch{}
+    }
+    if(!done) ko++;
+    n++; refresh();
+    if(row){ if(!done) row.querySelector(`.chip[data-l="${l.code}"]`)?.classList.replace('wait', 'err'); setSt(row, `Traduction en cours… ${n}/${list.length}`); }
+  }));
+  if(row) ko ? setSt(row, `${list.length - ko}/${list.length} langues traduites — réenregistrez pour relancer`, 'err')
+             : setSt(row, `✓ Enregistré et traduit en ${list.length} langues`, 'ok');
+  return ko;
+}
+
+async function delRow(row){
+  if(!row.dataset.id){ row.remove(); return; }
+  const it = findItem(row.dataset.id);
+  if(!confirm(`Supprimer « ${it.name_fr} » du menu ?`)) return;
+  try{
+    const r = await rpc('admin_delete_item', { p_id: it.id });
+    if(!r.ok) throw new Error(r.error);
+    for(const m of A.resto.menus) for(const s of m.sections) s.items = s.items.filter(x => x.id !== it.id);
+    row.remove(); toast('Plat supprimé');
+  }catch(err){ toast(err.message); }
+}
+
+// ---------- Onglet Personnalisation ----------
+function paneBrand(){
+  const r = A.resto;
+  A.draft = { name: r.name, color_primary: r.color_primary, color_secondary: r.color_secondary, color_accent: r.color_accent };
+  const col = (k, label, hint) => `<label class="col">${label}<input type="color" data-k="${k}" value="${esc(r[k])}"><input type="text" data-k="${k}" value="${esc(r[k])}" maxlength="7" aria-label="${label} (code hexadécimal)"><span style="font-weight:400">${hint}</span></label>`;
+  document.getElementById('pane').innerHTML = `<div class="grid2">
+    <section class="card">
+      <h2>Votre identité</h2>
+      <p class="sub">Nom, logo, photo et 3 couleurs : le menu client s'adapte instantanément (aperçu à droite).</p>
+      <label class="f">Nom du restaurant<input type="text" id="b-name" value="${esc(r.name)}"></label>
+      <div class="colors">
+        ${col('color_primary', 'Couleur 1', 'Fond')}
+        ${col('color_secondary', 'Couleur 2', 'Secondaire')}
+        ${col('color_accent', 'Couleur 3', 'Accent')}
+      </div>
+      <div class="presets">Exemples&nbsp;:
+        ${PRESETS.map((p, i) => `<button class="preset" data-p="${i}"><i>${p.c.map(c => `<b style="background:${c}"></b>`).join('')}</i>${esc(p.n)}</button>`).join('')}
+      </div>
+      <div class="files">
+        <label class="file">Logo (SVG ou PNG)<input type="file" id="b-logo" accept="image/svg+xml,image/png,image/webp"></label>
+        <label class="file">Photo du restaurant<input type="file" id="b-photo" accept="image/*"></label>
+      </div>
+      <button class="btn primary" id="b-save">Enregistrer la personnalisation</button>
+      <button class="btn" id="b-reset">Annuler les changements</button>
+    </section>
+    <div class="phone"><iframe id="pv" src="${PUBLIC_URL}" title="Aperçu du menu client"></iframe></div>
+  </div>`;
+  const pane = document.getElementById('pane'), pv = document.getElementById('pv');
+  const push = () => pv.contentWindow?.postMessage({ type:'brand', brand: A.draft }, location.origin);
+  const sync = () => pane.querySelectorAll('[data-k]').forEach(i => { if(i.value.toLowerCase() !== A.draft[i.dataset.k].toLowerCase()) i.value = A.draft[i.dataset.k]; });
+  pane.querySelectorAll('[data-k]').forEach(i => i.oninput = () => {
+    let v = i.value.trim(); if(i.type === 'text' && v[0] !== '#') v = '#' + v;
+    if(!/^#[0-9a-f]{6}$/i.test(v)) return;
+    A.draft[i.dataset.k] = v.toUpperCase(); sync(); push();
+  });
+  document.getElementById('b-name').oninput = e => { A.draft.name = e.target.value; push(); };
+  pane.querySelectorAll('.preset').forEach(b => b.onclick = () => {
+    const c = PRESETS[b.dataset.p].c; Object.assign(A.draft, { color_primary: c[0], color_secondary: c[1], color_accent: c[2] }); sync(); push();
+  });
+  document.getElementById('b-logo').onchange = async e => {
+    const f = e.target.files[0]; if(!f) return;
+    if(f.size > 280000){ toast('Logo trop lourd (280 Ko maximum)'); e.target.value = ''; return; }
+    const url = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(f); });
+    A.draft.logo_url = url; A.draft.logo_alt_url = url; push();
+  };
+  document.getElementById('b-photo').onchange = async e => {
+    const f = e.target.files[0]; if(!f) return;
+    try{ A.draft.photo_url = await shrink(f); push(); }catch{ toast('Image illisible'); }
+  };
+  document.getElementById('b-reset').onclick = () => paneBrand();
+  document.getElementById('b-save').onclick = async ev => {
+    ev.target.disabled = true;
+    try{
+      const r = await rpc('admin_update_brand', { p_patch: A.draft });
+      if(!r.ok) throw new Error(r.error);
+      Object.assign(A.resto, r.restaurant); toast('Personnalisation enregistrée ✓');
+    }catch(err){ toast(err.message); }
+    ev.target.disabled = false;
+  };
+}
+// Réduit la photo côté navigateur (1400 px max, JPEG) avant envoi
+function shrink(file){
+  return new Promise((res, rej) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 1400 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      res(c.toDataURL('image/jpeg', .8));
+    };
+    img.onerror = rej; img.src = u;
+  });
+}
+
+// ---------- Onglet Langues ----------
+function paneLangs(){
+  const on = A.resto.languages;
+  document.getElementById('pane').innerHTML = `<section class="card">
+    <h2>Langues proposées aux clients</h2>
+    <p class="sub">Activez ou désactivez une langue : le menu client se met à jour et les plats sont traduits automatiquement. <span class="st" id="lst"></span></p>
+    <div class="lgrid">${A.all.map(l => `<label class="lg"><span class="fl">${l.flag}</span><div>${esc(l.native_name)}<small>${esc(l.name_fr)}</small></div>
+      <input type="checkbox" data-l="${l.code}" ${on.includes(l.code) ? 'checked' : ''} ${l.code === 'fr' ? 'disabled' : ''}></label>`).join('')}</div>
+  </section>`;
+  document.querySelectorAll('.lg input').forEach(i => i.onchange = async () => {
+    const st = document.getElementById('lst');
+    const langs = [...document.querySelectorAll('.lg input:checked')].map(x => x.dataset.l);
+    try{
+      const r = await rpc('admin_update_brand', { p_patch: { languages: langs } });
+      if(!r.ok) throw new Error(r.error);
+      A.resto.languages = r.restaurant.languages;
+      if(i.checked){
+        const l = A.all.find(x => x.code === i.dataset.l);
+        const missing = A.resto.menus.flatMap(m => m.sections.flatMap(s => s.items)).filter(it => !it.i18n?.[l.code]);
+        if(missing.length){ st.textContent = `Traduction en ${l.name_fr.toLowerCase()}…`; for(const it of missing) await translateItem(it, null, [l]); }
+      }
+      st.textContent = `✓ ${A.resto.languages.length} langues actives`; st.className = 'st ok';
+    }catch(err){ i.checked = !i.checked; toast(err.message); }
+  });
+}
+
+async function boot(){
+  try{ await load(); shell(); }catch(err){ $root.innerHTML = `<div class="login"><form><h1>Oups</h1><p>${esc(err.message)}</p></form></div>`; }
+}
+if(A.code){
+  rpc('admin_check', {}).then(r => r.ok ? boot() : (sessionStorage.removeItem(KEY), viewLogin())).catch(() => viewLogin());
+}else viewLogin();
+</script>
+</body>
+</html>

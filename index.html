@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notre menu dans votre langue</title>
+<meta name="theme-color" content="#0A0B09">
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --c1:#0A0B09; --c2:#706F6F; --c3:#C9A45C; --on:#F6F2EA;
+  --muted:color-mix(in srgb,var(--c2) 42%,var(--on));
+  --line:color-mix(in srgb,var(--c2) 46%,var(--c1));
+  --card:color-mix(in srgb,var(--c2) 17%,var(--c1));
+  --serif:"Didot","Bodoni 72","Playfair Display","Noto Serif Display","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--c1);color:var(--on);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.45}
+#app{max-width:560px;margin:0 auto;min-height:100dvh;position:relative}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--c3);outline-offset:3px;border-radius:6px}
+
+/* ---------- Accueil ---------- */
+.hero{position:relative;height:min(52dvh,430px);overflow:hidden}
+.hero img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 30%,transparent) 0%,color-mix(in srgb,var(--c1) 8%,transparent) 26%,color-mix(in srgb,var(--c1) 74%,transparent) 62%,var(--c1) 95%)}
+.hero .over{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 24px 6px;text-align:center}
+.logo{width:min(58%,250px);height:auto;display:block;margin:0 auto 14px}
+.resto-name{font-family:var(--serif);font-size:44px;line-height:1;margin:0 0 14px}
+h1.title{font-family:var(--serif);font-weight:400;font-size:clamp(24px,7vw,31px);line-height:1.15;margin:0;letter-spacing:.01em;text-wrap:balance}
+.rot{height:22px;margin:8px 0 0;color:var(--c3);font-size:14px;letter-spacing:.04em;transition:opacity .45s ease}
+.rot.out{opacity:0}
+.step{padding:26px 20px 0}
+.step h2{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.step h2 b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--c3);color:var(--c3);font-size:11px;letter-spacing:0;flex:none}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kind{text-align:start;padding:14px 14px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);transition:border-color .2s,background .2s,transform .1s}
+.kind:active{transform:scale(.98)}
+.kind strong{display:block;font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.15}
+.kind strong small{font-family:var(--sans);font-size:13px;color:var(--muted)}
+.kind span{display:block;margin-top:5px;font-size:12.5px;color:var(--muted);line-height:1.35}
+.kind[aria-checked="true"]{border-color:var(--c3);background:color-mix(in srgb,var(--c3) 13%,var(--c1))}
+.kind[aria-checked="true"] strong{color:var(--c3)}
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.lang{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:76px;padding:10px 6px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:center;transition:border-color .2s,background .2s,transform .1s}
+.lang:hover{border-color:var(--c3)}
+.lang:active{transform:scale(.97);background:color-mix(in srgb,var(--c3) 13%,var(--c1))}
+.lang .fl{font-size:26px;line-height:1}
+.lang .nm{font-size:14px;font-weight:500}
+.lang[aria-current="true"]{border-color:var(--c3);background:color-mix(in srgb,var(--c3) 13%,var(--c1))}
+.foot{padding:30px 20px 34px;text-align:center;font-size:11.5px;color:var(--muted);letter-spacing:.03em}
+
+/* ---------- Menu ---------- */
+.bar{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));background:color-mix(in srgb,var(--c1) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar .back{justify-self:start;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px 0 8px;border-radius:999px;font-size:14px;color:var(--muted)}
+.bar .back svg{width:18px;height:18px}
+[dir=rtl] .bar .back svg{transform:scaleX(-1)}
+.bar .blogo{height:34px;width:auto;display:block}
+.bar .bname{font-family:var(--serif);font-size:20px}
+.bar .lbtn{justify-self:end;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:600;letter-spacing:.06em}
+.bar .lbtn .fl{font-size:18px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:16px 16px 0;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.tabs a{display:grid;place-items:center;min-height:40px;padding:4px 10px;border-radius:999px;font-size:13.5px;font-weight:500;color:var(--muted);text-align:center;line-height:1.15}
+.tabs a.on{background:var(--c3);color:var(--onaccent,#14110B);font-weight:600}
+.mhead{text-align:center;padding:30px 22px 4px}
+.mhead h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,8.4vw,36px);line-height:1.1;margin:0;text-wrap:balance}
+.mhead p{margin:8px 0 0;color:var(--muted);font-size:13.5px}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 0;color:var(--c3)}
+.orn::before,.orn::after{content:"";height:1px;width:46px;background:currentColor;opacity:.6}
+.orn i{width:5px;height:5px;transform:rotate(45deg);background:currentColor}
+.sec{padding:26px 22px 0}
+.sec h2{font-size:12.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--c3);margin:0 0 4px;text-align:center}
+[lang=zh] .sec h2,[lang=ja] .sec h2,[lang=ko] .sec h2,[lang=ar] .sec h2{letter-spacing:.08em;font-size:15px}
+.items{list-style:none;margin:0;padding:0}
+.item{display:flex;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .n{flex:1;min-width:0}
+.item .n b{display:block;font-family:var(--serif);font-weight:400;font-size:19.5px;line-height:1.25;text-wrap:pretty}
+[lang=zh] .item .n b,[lang=ja] .item .n b,[lang=ko] .item .n b,[lang=ar] .item .n b,[lang=ru] .item .n b,[lang=uk] .item .n b{font-family:var(--sans);font-size:17.5px;font-weight:500}
+.item .n small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);font-style:italic}
+.item .p{flex:none;font-size:16px;font-weight:600;color:var(--c3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.one .item{flex-direction:column;align-items:center;text-align:center;border:0;padding:8px 0 4px}
+.one .item .n b{font-size:21px}
+.end{padding:34px 20px 44px;text-align:center}
+.end a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+
+/* ---------- Feuille de langues ---------- */
+dialog.sheet{width:100%;max-width:560px;margin:auto auto 0;border:0;padding:0;background:var(--c1);color:var(--on);border-radius:22px 22px 0 0;border-top:1px solid var(--line)}
+dialog.sheet::backdrop{background:rgba(0,0,0,.6)}
+.sheet .in{padding:18px 18px max(22px,env(safe-area-inset-bottom))}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sheet .hd h3{margin:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.sheet .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);font-size:18px;line-height:1}
+
+.state{min-height:100dvh;display:grid;place-items:center;padding:30px;text-align:center;color:var(--muted)}
+.state button{margin-top:14px;padding:10px 18px;border-radius:999px;border:1px solid var(--c3);color:var(--c3)}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{transform:translateY(8px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}.rot{transition:none}}
+@media (min-width:600px){body{background:color-mix(in srgb,var(--c1) 92%,var(--on))}#app{background:var(--c1);box-shadow:0 0 0 1px var(--line)}}
+</style>
+</head>
+<body>
+<div id="app"><div class="state">…</div></div>
+<dialog class="sheet" id="sheet"></dialog>
+
+<script type="module">
+const SB_URL = 'https://lankibyvnoyklniqayar.supabase.co';
+const SB_KEY = 'sb_publishable_AeM8uTzlhuEQwNh9citF3w_iO2ABhHQ';
+const SLUG = new URLSearchParams(location.search).get('r') || 'la-suite';
+
+// Textes d'interface (les plats, eux, viennent de la base et sont traduits automatiquement)
+const UI = {
+  fr:{carte:"La carte",jour:"Menu du jour",note:"Formule express du midi",lang:"Langue",home:"Accueil",tag:"Notre menu dans votre langue"},
+  en:{carte:"À la carte",jour:"Menu of the day",note:"Express lunch menu",lang:"Language",home:"Home",tag:"Our menu in your language"},
+  es:{carte:"La carta",jour:"Menú del día",note:"Menú exprés del mediodía",lang:"Idioma",home:"Inicio",tag:"Nuestra carta en su idioma"},
+  de:{carte:"Speisekarte",jour:"Tagesmenü",note:"Express-Mittagsmenü",lang:"Sprache",home:"Startseite",tag:"Unsere Speisekarte in Ihrer Sprache"},
+  it:{carte:"Alla carta",jour:"Menù del giorno",note:"Menù express del pranzo",lang:"Lingua",home:"Home",tag:"Il nostro menù nella vostra lingua"},
+  ru:{carte:"Основное меню",jour:"Меню дня",note:"Экспресс-обед",lang:"Язык",home:"Главная",tag:"Наше меню на вашем языке"},
+  zh:{carte:"单点菜单",jour:"今日套餐",note:"午间快捷套餐",lang:"语言",home:"首页",tag:"用您的语言浏览我们的菜单"},
+  nl:{carte:"De kaart",jour:"Menu van de dag",note:"Express-lunchmenu",lang:"Taal",home:"Home",tag:"Onze kaart in uw taal"},
+  pt:{carte:"A carta",jour:"Menu do dia",note:"Menu expresso de almoço",lang:"Idioma",home:"Início",tag:"A nossa carta na sua língua"},
+  ar:{carte:"قائمة الطعام",jour:"قائمة اليوم",note:"قائمة الغداء السريعة",lang:"اللغة",home:"الرئيسية",tag:"قائمتنا بلغتكم"},
+  uk:{carte:"Основне меню",jour:"Меню дня",note:"Експрес-обід",lang:"Мова",home:"Головна",tag:"Наше меню вашою мовою"},
+  ja:{carte:"アラカルト",jour:"本日のメニュー",note:"ランチ限定エクスプレスコース",lang:"言語",home:"ホーム",tag:"当店のメニューをあなたの言語で"},
+  pl:{carte:"Karta dań",jour:"Menu dnia",note:"Ekspresowy zestaw lunchowy",lang:"Język",home:"Start",tag:"Nasze menu w Twoim języku"},
+  ko:{carte:"단품 메뉴",jour:"오늘의 메뉴",note:"점심 익스프레스 세트",lang:"언어",home:"홈",tag:"고객님의 언어로 보는 메뉴"},
+  tr:{carte:"Alakart menü",jour:"Günün menüsü",note:"Ekspres öğle menüsü",lang:"Dil",home:"Ana sayfa",tag:"Menümüz sizin dilinizde"}
+};
+const ui = l => UI[l] || UI.en;
+
+const $app = document.getElementById('app');
+const $sheet = document.getElementById('sheet');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byPos = (a, b) => (a.position ?? 0) - (b.position ?? 0);
+const price = p => p == null ? '' : (Number.isInteger(+p) ? String(+p) : (+p).toFixed(2).replace('.', ',')) + ' €';
+
+const S = { resto:null, langs:[], kind:null, rot:null };
+
+async function api(path){
+  const r = await fetch(`${SB_URL}/rest/v1/${path}`, { headers:{ apikey: SB_KEY } });
+  if(!r.ok) throw new Error(`${r.status} ${await r.text()}`);
+  return r.json();
+}
+
+async function load(){
+  const sel = 'id,slug,name,color_primary,color_secondary,color_accent,logo_url,logo_alt_url,photo_url,languages,'
+            + 'menus(id,kind,position,sections(id,name_fr,i18n,position,items(id,name_fr,i18n,price,position)))';
+  const [restos, langs] = await Promise.all([
+    api(`restaurants?slug=eq.${encodeURIComponent(SLUG)}&select=${sel}`),
+    api('languages?select=*&order=position')
+  ]);
+  if(!restos.length) throw new Error('Restaurant introuvable');
+  S.resto = restos[0];
+  S.all = langs;
+  syncLangs();
+}
+function syncLangs(){ S.langs = S.all.filter(l => S.resto.languages.includes(l.code)); }
+
+// ---------- Marque : 3 couleurs + logo ----------
+function lum(hex){
+  const n = parseInt(hex.slice(1), 16), c = [n>>16&255, n>>8&255, n&255].map(v => { v/=255; return v<=.03928 ? v/12.92 : ((v+.055)/1.055)**2.4; });
+  return .2126*c[0] + .7152*c[1] + .0722*c[2];
+}
+const isDark = hex => lum(hex) < .4;
+function applyBrand(){
+  const r = S.resto, st = document.documentElement.style;
+  st.setProperty('--c1', r.color_primary);
+  st.setProperty('--c2', r.color_secondary);
+  st.setProperty('--c3', r.color_accent);
+  st.setProperty('--on', isDark(r.color_primary) ? '#F6F2EA' : '#17130E');
+  st.setProperty('--onaccent', isDark(r.color_accent) ? '#FFFFFF' : '#14110B');
+  document.querySelector('meta[name=theme-color]').content = r.color_primary;
+  document.title = `${r.name} — Notre menu dans votre langue`;
+}
+const logoSrc = () => isDark(S.resto.color_primary) ? (S.resto.logo_url || S.resto.logo_alt_url) : (S.resto.logo_alt_url || S.resto.logo_url);
+
+// ---------- Vues ----------
+function langGrid(kind, current){
+  return `<div class="langs">${S.langs.map(l => `
+    <a class="lang" href="#/m/${kind}/${l.code}" lang="${l.code}" ${l.code===current?'aria-current="true"':''} title="${esc(l.name_fr)}">
+      <span class="fl" aria-hidden="true">${l.flag}</span><span class="nm">${esc(l.native_name)}</span>
+    </a>`).join('')}</div>`;
+}
+
+function viewHome(){
+  const r = S.resto, logo = logoSrc();
+  if(!S.kind){ const h = new Date().getHours(); S.kind = (h >= 11 && h < 15) ? 'jour' : 'carte'; }
+  document.documentElement.lang = 'fr'; document.documentElement.dir = 'ltr';
+  $app.innerHTML = `
+  <main class="fade">
+    <header class="hero">
+      ${r.photo_url ? `<img class="photo" src="${esc(r.photo_url)}" alt="">` : ''}
+      <div class="over">
+        ${logo ? `<img class="logo" src="${esc(logo)}" alt="${esc(r.name)}">` : `<p class="resto-name">${esc(r.name)}</p>`}
+        <h1 class="title">Notre menu dans plusieurs langues</h1>
+        <p class="rot" id="rot" aria-hidden="true">${esc(UI.en.tag)}</p>
+      </div>
+    </header>
+    <section class="step">
+      <h2><b>1</b>Choisissez votre menu</h2>
+      <div class="kinds" role="radiogroup" aria-label="Choix du menu">
+        <button class="kind" role="radio" data-kind="jour" aria-checked="${S.kind==='jour'}">
+          <strong>Menu du jour <small>(midi)</small></strong><span>Formule express · entrée, plat, dessert</span>
+        </button>
+        <button class="kind" role="radio" data-kind="carte" aria-checked="${S.kind==='carte'}">
+          <strong>La carte</strong><span>Entrées · plats · desserts</span>
+        </button>
+      </div>
+    </section>
+    <section class="step">
+      <h2><b>2</b>Choisissez votre langue</h2>
+      <div id="lg">${langGrid(S.kind)}</div>
+    </section>
+    <p class="foot">${esc(r.name)} · ${S.langs.length} langues</p>
+  </main>`;
+  $app.querySelectorAll('.kind').forEach(b => b.onclick = () => {
+    S.kind = b.dataset.kind;
+    $app.querySelectorAll('.kind').forEach(x => x.setAttribute('aria-checked', x === b));
+    document.getElementById('lg').innerHTML = langGrid(S.kind);
+  });
+  startRot();
+}
+
+function startRot(){
+  clearInterval(S.rot);
+  const el = document.getElementById('rot'); if(!el) return;
+  const list = S.langs.filter(l => l.code !== 'fr' && UI[l.code]); if(!list.length) return;
+  let i = 0;
+  const show = () => { const l = list[i % list.length]; el.textContent = UI[l.code].tag; el.lang = l.code; el.dir = l.rtl ? 'rtl' : 'ltr'; };
+  show();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  S.rot = setInterval(() => {
+    if(!el.isConnected) return clearInterval(S.rot);
+    el.classList.add('out');
+    setTimeout(() => { i++; show(); el.classList.remove('out'); }, 450);
+  }, 2400);
+}
+
+function viewMenu(kind, code){
+  clearInterval(S.rot);
+  const r = S.resto;
+  const lang = S.langs.find(l => l.code === code) || S.langs[0];
+  const menu = r.menus.find(m => m.kind === kind) || r.menus[0];
+  if(!menu) return viewHome();
+  S.kind = menu.kind;
+  const t = ui(lang.code), fr = lang.code === 'fr', logo = logoSrc();
+  const tr = o => (!fr && o.i18n && o.i18n[lang.code]) || o.name_fr;
+  const single = menu.kind === 'jour';
+  document.documentElement.lang = lang.code; document.documentElement.dir = lang.rtl ? 'rtl' : 'ltr';
+
+  const sections = [...menu.sections].sort(byPos).map(s => {
+    const items = [...s.items].sort(byPos);
+    if(!items.length) return '';
+    return `<section class="sec ${single ? 'one' : ''}">
+      <h2>${esc(tr(s))}</h2>
+      <ul class="items">${items.map(it => `
+        <li class="item">
+          <div class="n"><b>${esc(tr(it))}</b>${!fr && it.i18n?.[lang.code] ? `<small lang="fr" dir="ltr">${esc(it.name_fr)}</small>` : ''}</div>
+          ${it.price != null ? `<div class="p" dir="ltr">${price(it.price)}</div>` : ''}
+        </li>`).join('')}</ul>
+    </section>`;
+  }).join('');
+
+  $app.innerHTML = `
+  <div class="fade" lang="${lang.code}">
+    <header class="bar">
+      <a class="back" href="#/" aria-label="${esc(t.home)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>${esc(t.home)}</a>
+      ${logo ? `<img class="blogo" src="${esc(logo)}" alt="${esc(r.name)}">` : `<span class="bname">${esc(r.name)}</span>`}
+      <button class="lbtn" id="lbtn" aria-haspopup="dialog" aria-label="${esc(t.lang)}"><span class="fl" aria-hidden="true">${lang.flag}</span>${lang.code.toUpperCase()}</button>
+    </header>
+    <nav class="tabs" aria-label="Menus">
+      ${['jour','carte'].filter(k => r.menus.some(m => m.kind === k)).map(k => `<a href="#/m/${k}/${lang.code}" class="${k===menu.kind?'on':''}" ${k===menu.kind?'aria-current="page"':''}>${esc(t[k])}</a>`).join('')}
+    </nav>
+    <div class="mhead">
+      <h1>${esc(single ? t.note : t.carte)}</h1>
+      <div class="orn" aria-hidden="true"><i></i></div>
+    </div>
+    ${sections}
+    <div class="end"><a href="#/">${esc(t.home)}</a></div>
+  </div>`;
+
+  document.getElementById('lbtn').onclick = () => {
+    $sheet.innerHTML = `<div class="in"><div class="hd"><h3>${esc(t.lang)}</h3><button class="x" aria-label="Fermer">×</button></div>${langGrid(menu.kind, lang.code)}</div>`;
+    $sheet.querySelector('.x').onclick = () => $sheet.close();
+    $sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => $sheet.close()));
+    $sheet.showModal();
+  };
+  $sheet.onclick = e => { if(e.target === $sheet) $sheet.close(); };
+}
+
+function route(){
+  if($sheet.open) $sheet.close();
+  const m = location.hash.match(/^#\/m\/(carte|jour)\/([a-z-]+)$/i);
+  if(m) viewMenu(m[1], m[2]); else viewHome();
+  scrollTo(0, 0);
+}
+
+async function start(){
+  try{
+    await load(); applyBrand(); route();
+    addEventListener('hashchange', route);
+  }catch(e){
+    console.error(e);
+    $app.innerHTML = `<div class="state"><div>Le menu est momentanément indisponible.<br><button id="retry">Réessayer</button></div></div>`;
+    document.getElementById('retry').onclick = () => { $app.innerHTML = '<div class="state">…</div>'; start(); };
+  }
+}
+
+// Aperçu en direct depuis l'espace restaurateur (personnalisation de la marque)
+addEventListener('message', e => {
+  if(e.origin !== location.origin || !S.resto || e.data?.type !== 'brand') return;
+  Object.assign(S.resto, e.data.brand); syncLangs(); applyBrand(); route();
+});
+// Rafraîchit les données quand on revient sur l'onglet (ex. après une modification du restaurateur)
+document.addEventListener('visibilitychange', async () => {
+  if(document.visibilityState === 'visible' && S.resto){ try{ await load(); applyBrand(); route(); }catch{} }
+});
+
+start();
+</script>
+</body>
+</html>
