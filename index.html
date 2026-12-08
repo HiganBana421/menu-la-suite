@@ -73,6 +73,11 @@ h1.title{font-family:var(--serif);font-weight:400;font-size:clamp(24px,7vw,31px)
 .orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 0;color:var(--c3)}
 .orn::before,.orn::after{content:"";height:1px;width:46px;background:currentColor;opacity:.6}
 .orn i{width:5px;height:5px;transform:rotate(45deg);background:currentColor}
+.forms{list-style:none;margin:20px 20px 0;padding:3px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.forms li{display:flex;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.35}
+.forms li:last-child{border-bottom:0}
+.forms span{flex:1;min-width:0}
+.forms b{flex:none;color:var(--c3);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sec{padding:26px 22px 0}
 .sec h2{font-size:12.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--c3);margin:0 0 4px;text-align:center}
 [lang=zh] .sec h2,[lang=ja] .sec h2,[lang=ko] .sec h2,[lang=ar] .sec h2{letter-spacing:.08em;font-size:15px}
@@ -151,7 +156,7 @@ async function api(path){
 
 async function load(){
   const sel = 'id,slug,name,color_primary,color_secondary,color_accent,logo_url,logo_alt_url,photo_url,languages,'
-            + 'menus(id,kind,position,sections(id,name_fr,i18n,position,items(id,name_fr,i18n,price,position)))';
+            + 'menus(id,kind,position,note_fr,note_i18n,formulas,sections(id,name_fr,i18n,position,items(id,name_fr,i18n,price,position)))';
   const [restos, langs] = await Promise.all([
     api(`restaurants?slug=eq.${encodeURIComponent(SLUG)}&select=${sel}`),
     api('languages?select=*&order=position')
@@ -254,6 +259,8 @@ function viewMenu(kind, code){
   const t = ui(lang.code), fr = lang.code === 'fr', logo = logoSrc();
   const tr = o => (!fr && o.i18n && o.i18n[lang.code]) || o.name_fr;
   const single = menu.kind === 'jour';
+  const note = (!fr && menu.note_i18n?.[lang.code]) || menu.note_fr;
+  const forms = Array.isArray(menu.formulas) ? menu.formulas : [];
   document.documentElement.lang = lang.code; document.documentElement.dir = lang.rtl ? 'rtl' : 'ltr';
 
   const sections = [...menu.sections].sort(byPos).map(s => {
@@ -281,8 +288,10 @@ function viewMenu(kind, code){
     </nav>
     <div class="mhead">
       <h1>${esc(single ? t.note : t.carte)}</h1>
+      ${note ? `<p>${esc(note)}</p>` : ''}
       <div class="orn" aria-hidden="true"><i></i></div>
     </div>
+    ${forms.length ? `<ul class="forms">${forms.map(f => `<li><span>${esc((!fr && f.i18n?.[lang.code]) || f.fr)}</span>${f.price != null ? `<b dir="ltr">${price(f.price)}</b>` : ''}</li>`).join('')}</ul>` : ''}
     ${sections}
     <div class="end"><a href="#/">${esc(t.home)}</a></div>
     ${CREDIT}
