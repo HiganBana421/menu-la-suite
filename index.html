@@ -35,7 +35,6 @@ h1.title{font-family:var(--serif);font-weight:400;font-size:clamp(24px,7vw,31px)
 .rot.out{opacity:0}
 .step{padding:26px 20px 0}
 .step h2{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
-.step h2 b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--c3);color:var(--c3);font-size:11px;letter-spacing:0;flex:none}
 .kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kind{text-align:start;padding:14px 14px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);transition:border-color .2s,background .2s,transform .1s}
 .kind:active{transform:scale(.98)}
@@ -51,7 +50,10 @@ h1.title{font-family:var(--serif);font-weight:400;font-size:clamp(24px,7vw,31px)
 .lang .fl{font-size:26px;line-height:1}
 .lang .nm{font-size:14px;font-weight:500}
 .lang[aria-current="true"]{border-color:var(--c3);background:color-mix(in srgb,var(--c3) 13%,var(--c1))}
-.foot{padding:30px 20px 34px;text-align:center;font-size:11.5px;color:var(--muted);letter-spacing:.03em}
+.foot{padding:30px 20px 10px;text-align:center;font-size:11.5px;color:var(--muted);letter-spacing:.03em}
+
+.credit{margin:0;padding:0 20px max(30px,env(safe-area-inset-bottom));text-align:center;font-size:12px;color:var(--muted);letter-spacing:.03em}
+.credit a{color:var(--c3);text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- Menu ---------- */
 .bar{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));background:color-mix(in srgb,var(--c1) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -84,7 +86,7 @@ h1.title{font-family:var(--serif);font-weight:400;font-size:clamp(24px,7vw,31px)
 .item .p{flex:none;font-size:16px;font-weight:600;color:var(--c3);font-variant-numeric:tabular-nums;white-space:nowrap}
 .one .item{flex-direction:column;align-items:center;text-align:center;border:0;padding:8px 0 4px}
 .one .item .n b{font-size:21px}
-.end{padding:34px 20px 44px;text-align:center}
+.end{padding:34px 20px 22px;text-align:center}
 .end a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;color:var(--muted)}
 
 /* ---------- Feuille de langues ---------- */
@@ -131,6 +133,7 @@ const UI = {
   tr:{carte:"Alakart menü",jour:"Günün menüsü",note:"Ekspres öğle menüsü",lang:"Dil",home:"Ana sayfa",tag:"Menümüz sizin dilinizde"}
 };
 const ui = l => UI[l] || UI.en;
+const CREDIT = `<p class="credit" lang="fr" dir="ltr">Réalisé par <a href="https://simonsweb.fr/" target="_blank" rel="noopener">Simon's Web</a></p>`;
 
 const $app = document.getElementById('app');
 const $sheet = document.getElementById('sheet');
@@ -201,7 +204,7 @@ function viewHome(){
       </div>
     </header>
     <section class="step">
-      <h2><b>1</b>Choisissez votre menu</h2>
+      <h2>Choisissez votre menu</h2>
       <div class="kinds" role="radiogroup" aria-label="Choix du menu">
         <button class="kind" role="radio" data-kind="jour" aria-checked="${S.kind==='jour'}">
           <strong>Menu du jour <small>(midi)</small></strong><span>Formule express · entrée, plat, dessert</span>
@@ -212,10 +215,11 @@ function viewHome(){
       </div>
     </section>
     <section class="step">
-      <h2><b>2</b>Choisissez votre langue</h2>
+      <h2>Choisissez votre langue</h2>
       <div id="lg">${langGrid(S.kind)}</div>
     </section>
     <p class="foot">${esc(r.name)} · ${S.langs.length} langues</p>
+    ${CREDIT}
   </main>`;
   $app.querySelectorAll('.kind').forEach(b => b.onclick = () => {
     S.kind = b.dataset.kind;
@@ -281,6 +285,7 @@ function viewMenu(kind, code){
     </div>
     ${sections}
     <div class="end"><a href="#/">${esc(t.home)}</a></div>
+    ${CREDIT}
   </div>`;
 
   document.getElementById('lbtn').onclick = () => {
